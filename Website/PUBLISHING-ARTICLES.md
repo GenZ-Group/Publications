@@ -1,0 +1,108 @@
+# Where articles live and how to publish them
+
+> **The short version:** the articles do **not** live in this website. They
+> live in the **backend** — the press repo at `GenZ-Coop/press` — and the
+> website reads them from the press API. To see articles on the site, the
+> website must run the **`master` branch** (see `BRANCHES-AND-DEPLOYS.md`).
+
+---
+
+## 1. Where everything lives
+
+| What | Where | Notes |
+| --- | --- | --- |
+| **Article files** | `GenZ-Coop/press/content/stories/<slug>.en.md` + `<slug>.am.md` | Always a pair: English + Amharic. The site lists a story only when both exist. |
+| **Homepage cover** | `GenZ-Coop/press/content/person-of-the-week.md` | One file. The `slug:` must match a story file. |
+| **"Also this week"** | `GenZ-Coop/press/content/also-this-week.md` | One file. Change only the `slug:` line. |
+| **Recommendations** | `GenZ-Coop/press/content/recommendations.md` | `lead`, `recommend`, `explore` lists + per-story lists. |
+| **Story images** | `Website/app/public/images/press/` on the **master** branch | The website serves the files; the story's frontmatter points at the path. |
+| **The press API** | `GenZ-Coop/press` (Rust) → `/v1/stories`, `/v1/week`, `/v1/curation` | The website fetches from here. There is no article code or database in the website. |
+| **Legal pages & cookie copy** | The press `legal_documents` table (edit via the GenZ admin) | Not files, after the first-boot import. |
+
+---
+
+## 2. Anatomy of an article
+
+Two files, same slug. Example from the corpus
+(`press/content/stories/blen-mekonnen-bana.en.md`):
+
+```markdown
+---
+publishDate: '2026-11-09'
+title: 'Blén built the label before she released the songs'
+description: 'Blén Mekonnen, 27, co-founded Bana Records in Addis Ababa and sings on @blenmusiq.'
+excerpt: 'She graduated in computer engineering in 2020 and spent the next years building Bana Records. The debut EP is Sèkèn. She posts as @blenmusiq.'
+image: '/images/people/blen.jpg'
+portrait: '/images/people/blen.jpg'
+imageAlt: 'Blén, photographed for her OkayAfrica profile'
+portraitAlt: 'Blén in a coin headpiece'
+desk: music            # food | fashion | music | startups | design | shops | services | culture
+country: ET            # ISO code — this pins the story on the world map
+mediaHref: 'https://www.instagram.com/blenmusiq/'   # optional clip/profile link
+tags: [music, black-owned]                          # identity-circle tags live here
+---
+
+Body: 4–7 short paragraphs. What they built, what it cost, one real quote
+from the interview, and where to find them (linked handles). Keep the grain:
+their culture, their city, their words.
+```
+
+Slug format: `owner-firstname-business` (`blen-mekonnen-bana`,
+`danawit-alema-dann`). Lowercase letters, digits, and single dashes only —
+the press rejects anything else.
+
+---
+
+## 3. Publishing checklist (per story)
+
+1. **Consent is logged** — owner said yes, draft approved, photos cleared
+   (see the consent tracker in `GenZ-4-Real-Playbook.md` §2–3).
+2. Write `stories/<slug>.en.md` **and** `stories/<slug>.am.md` (a real
+   translation, not a stub).
+3. Put the images in `Website/app/public/images/press/` on the **master**
+   branch and point the frontmatter at the paths. Write `imageAlt` for every
+   image — never "photo of".
+4. Set `publishDate` to the day it should appear.
+5. If they are the cover: edit `person-of-the-week.md` (match the `slug`).
+   Optionally add them to `recommendations.md`.
+6. **Commit and push the press repo** — its own workflow builds and ships the
+   backend. The site picks the story up from the press API automatically.
+7. **The website must be running `master`** — the `coming-soon` branch has no
+   article layer at all (see `BRANCHES-AND-DEPLOYS.md`).
+8. Promote with the matching post from `First-100-Social-Posts.md`.
+9. Update the consent tracker: status → `published`.
+
+---
+
+## 4. Editing or unpublishing a live article
+
+- **Edit:** change the markdown file in `press/content/stories/`, commit,
+  push. The press reloads the content folder automatically (it watches the
+  directory) — the site reflects it on the next request.
+- **Unpublish:** delete **both** files (`<slug>.en.md` and `<slug>.am.md`),
+  commit, push. The story disappears from every list and its URL answers
+  404. If they were the cover, update `person-of-the-week.md` too.
+- **Remove on request:** same as unpublishing — and do it without argument.
+  That is the desk's standing promise.
+
+---
+
+## 5. The newsletter
+
+- Subscribers confirm through the press (`/v1/subscribe` → confirmation mail).
+  Nothing is sent before they confirm.
+- The weekly briefing is sent from the press admin (`POST /v1/send`, needs
+  `PRESS_KEY`). Use `mode: rehearse` first, check it, then send.
+- Send Saturday morning. Subject formula:
+  `This week's desks: [headline 1] + [headline 2]`.
+
+---
+
+## 6. Where NOT to touch
+
+- `Website/app/src/lib/press/stories.ts` — on `master` this fetches from the
+  press; on `coming-soon` it is an empty stub. Content never goes in here.
+- `Website/app/public/images/people/` on `coming-soon` — deleted on purpose.
+  People images return only with the story layer on `master`.
+- The website never stores articles locally — adding a `.md` file anywhere in
+  `Website/app` does nothing.
