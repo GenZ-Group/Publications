@@ -44,6 +44,11 @@ writer: 'Zee D.'                                            # article byline
 writerRole: 'Founder and Editor, GenZ 4 Real'                    # role shown with the byline
 writerSocial: 'https://www.instagram.com/genzforreal'             # writer's social media link
 writerBio: 'Zee D. is the founder and editor of GenZ 4 Real, a free press desk for Gen Z business owners.'
+profileName: 'Bana Records'                         # business profile card at the end of the article
+profileFounder: 'Blén Mekonnen'
+profileLocation: 'Addis Ababa, Ethiopia'
+profileNote: 'Follower counts as of 8 December 2026.'   # optional note under the facts
+profileLinks: ['Website|https://banarecords.com', 'Instagram|https://www.instagram.com/blenmusiq/']
 tags: [music, black-owned]                          # identity-circle tags live here
 ---
 
@@ -70,15 +75,21 @@ the press rejects anything else.
 4. Keep the writer profile in the frontmatter: `writer`, `writerRole`,
    `writerSocial`, and `writerBio`. The byline and writer card on the story
    page read from these fields.
-5. Set `publishDate` to the day it should appear.
-6. If they are the cover: edit `person-of-the-week.md` (match the `slug`).
+5. Keep the business profile in the frontmatter too: `profileName`,
+   `profileFounder`, `profileLocation`, and `profileLinks`. `profileLinks` is a
+   list of `Label|https://...` pairs (or `mailto:`). Add `profileNote` when
+   there is a caveat such as a follower-count date. The website renders the
+   same card layout at the end of every article; do not repeat a
+   `## Business Profile` section in the body.
+6. Set `publishDate` to the day it should appear.
+7. If they are the cover: edit `person-of-the-week.md` (match the `slug`).
    Optionally add them to `recommendations.md`.
-7. **Commit and push the press repo** — its own workflow builds and ships the
+8. **Commit and push the press repo** — its own workflow builds and ships the
    backend. The site picks the story up from the press API automatically.
-8. **The website must be running `master`** — the `coming-soon` branch has no
+9. **The website must be running `master`** — the `coming-soon` branch has no
    article layer at all (see `BRANCHES-AND-DEPLOYS.md`).
-9. Promote with the matching post from `First-100-Social-Posts.md`.
-10. Update the consent tracker: status → `published`.
+10. Promote with the matching post from `First-100-Social-Posts.md`.
+11. Update the consent tracker: status → `published`.
 
 ---
 
