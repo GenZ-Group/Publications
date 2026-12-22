@@ -189,6 +189,10 @@ portraitAlt: 'Second image description'
 desk: music            # food | fashion | music | startups | design | shops | services | culture
 country: ET            # ISO code, pins the story on the world map
 mediaHref: 'https://www.instagram.com/...'   # optional: clip/profile link
+writer: 'Zee D.'                         # writer byline
+writerRole: 'Founder and Editor, GenZ 4 Real' # writer role
+writerSocial: 'https://www.instagram.com/genzforreal'  # writer social link
+writerBio: 'Zee D. is the founder and editor of GenZ 4 Real, a free press desk for Gen Z business owners.'
 tags: [music, black-owned]                   # circle tags live here too
 ---
 
@@ -330,8 +334,8 @@ appears without a yes. Keep it that way as it grows.
 
 - **Email:** genzforrealgroup@gmail.com
 - **Site:** genz4real.com · **Press API:** api.genz4real.com
-- **Socials:** Instagram, TikTok, YouTube, Facebook, Threads, LinkedIn
-  (@genzforreal / @gen.z.for.real) · Discord: discord.gg/GVZJCmKBmM · Substack
+- **Socials:** Instagram, TikTok, YouTube, Facebook, Threads, LinkedIn, X
+  (@genzforreal / @genz.for.real) · Discord: discord.gg/GVZJCmKBmM · Substack
 - **Desks:** food, fashion, music, startups, design, shops, services, culture
 - **Story files:** `GenZ-Coop/press/content/stories/<slug>.en.md` + `.am.md`
 - **Cover:** `press/content/person-of-the-week.md` · **Also this week:**

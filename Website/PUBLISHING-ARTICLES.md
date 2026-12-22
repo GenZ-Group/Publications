@@ -16,7 +16,8 @@
 | **"Also this week"** | `GenZ-Coop/press/content/also-this-week.md` | One file. Change only the `slug:` line. |
 | **Recommendations** | `GenZ-Coop/press/content/recommendations.md` | `lead`, `recommend`, `explore` lists + per-story lists. |
 | **Story images** | `Website/app/public/images/press/` on the **master** branch | The website serves the files; the story's frontmatter points at the path. |
-| **The press API** | `GenZ-Coop/press` (Rust) → `/v1/stories`, `/v1/week`, `/v1/curation` | The website fetches from here. There is no article code or database in the website. |
+| **Magazine issues** | `GenZ-Coop/press/content/magazines/<YYYY-MM>.md` + the cover image in the same folder | The press serves `/v1/magazines` and `/v1/magazines/<slug>/cover`. The homepage shelf fetches from the press; local covers are proxied through `/api/magazines/cover?slug=...`. |
+| **The press API** | `GenZ-Coop/press` (Rust) → `/v1/stories`, `/v1/week`, `/v1/curation`, `/v1/magazines` | The website fetches from here. There is no article code or database in the website. |
 | **Legal pages & cookie copy** | The press `legal_documents` table (edit via the GenZ admin) | Not files, after the first-boot import. |
 
 ---
@@ -39,6 +40,10 @@ portraitAlt: 'Blén in a coin headpiece'
 desk: music            # food | fashion | music | startups | design | shops | services | culture
 country: ET            # ISO code — this pins the story on the world map
 mediaHref: 'https://www.instagram.com/blenmusiq/'   # optional clip/profile link
+writer: 'Zee D.'                                            # article byline
+writerRole: 'Founder and Editor, GenZ 4 Real'                    # role shown with the byline
+writerSocial: 'https://www.instagram.com/genzforreal'             # writer's social media link
+writerBio: 'Zee D. is the founder and editor of GenZ 4 Real, a free press desk for Gen Z business owners.'
 tags: [music, black-owned]                          # identity-circle tags live here
 ---
 
@@ -62,15 +67,47 @@ the press rejects anything else.
 3. Put the images in `Website/app/public/images/press/` on the **master**
    branch and point the frontmatter at the paths. Write `imageAlt` for every
    image — never "photo of".
-4. Set `publishDate` to the day it should appear.
-5. If they are the cover: edit `person-of-the-week.md` (match the `slug`).
+4. Keep the writer profile in the frontmatter: `writer`, `writerRole`,
+   `writerSocial`, and `writerBio`. The byline and writer card on the story
+   page read from these fields.
+5. Set `publishDate` to the day it should appear.
+6. If they are the cover: edit `person-of-the-week.md` (match the `slug`).
    Optionally add them to `recommendations.md`.
-6. **Commit and push the press repo** — its own workflow builds and ships the
+7. **Commit and push the press repo** — its own workflow builds and ships the
    backend. The site picks the story up from the press API automatically.
-7. **The website must be running `master`** — the `coming-soon` branch has no
+8. **The website must be running `master`** — the `coming-soon` branch has no
    article layer at all (see `BRANCHES-AND-DEPLOYS.md`).
-8. Promote with the matching post from `First-100-Social-Posts.md`.
-9. Update the consent tracker: status → `published`.
+9. Promote with the matching post from `First-100-Social-Posts.md`.
+10. Update the consent tracker: status → `published`.
+
+---
+
+## 3b. Publishing a monthly magazine issue
+
+Magazine issues live in the press content folder, not in the website:
+
+1. Create `press/content/magazines/<YYYY-MM>.md` with a catchy issue title and
+   the buy link when it is ready:
+
+```markdown
+---
+month: '2026-12'
+title: 'Built From Scratch'
+description: 'One line shown under the cover on the homepage shelf.'
+cover: '2026-12.jpg'
+coverAlt: 'Cover of the December 2026 issue of GenZ 4 Real magazine'
+buyHref: 'https://checkout.example.com/2026-12'
+buyLabel: 'Buy this issue'
+---
+```
+
+2. Put the cover image in the same folder (`press/content/magazines/2026-12.jpg`).
+   `cover` may also be a full `https://` URL when the image is hosted elsewhere.
+3. Commit and push the press repo. The press lists the issue at `/v1/magazines`
+   and serves its cover at `/v1/magazines/<slug>/cover`; the homepage shelf
+   picks it up automatically, newest `month` first.
+4. Leave `buyHref` empty until checkout is ready; the shelf then shows
+   "Coming soon" instead of a buy button.
 
 ---
 
