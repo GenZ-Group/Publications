@@ -43,7 +43,7 @@ mediaHref: 'https://www.instagram.com/blenmusiq/'   # optional clip/profile link
 writer: 'Zee D.'                                            # article byline
 writerRole: 'Founder and Editor, GenZ 4 Real'                    # role shown with the byline
 writerSocial: 'https://www.instagram.com/genzforreal'             # writer's social media link
-writerBio: 'Zee D. is a physician doctor who enjoys writing and is one of the editors of GenZ 4 Real, a free press desk for Gen Z business owners.'
+writerBio: 'Zee D. is the founder and editor of GenZ 4 Real, a free press desk for Gen Z business owners.'
 profileName: 'Bana Records'                         # business profile card at the end of the article
 profileFounder: 'Blén Mekonnen'
 profileLocation: 'Addis Ababa, Ethiopia'
