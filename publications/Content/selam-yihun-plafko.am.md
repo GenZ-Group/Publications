@@ -1,10 +1,10 @@
 ---
 publishDate: '2026-12-23'
-title: 'የአጃ ወተት ወደ ኢትዮጵያ ቡና እየመጣ ነው።'
+title: 'ሰላም ይሁን ለኢትዮጵያ ቡና የሚሆን የአጃ ወተት እያመረተች ነው'
 description: 'ሰላም ይሁን ተፈራ በአዲስ አበባ የአጃ ወተት የሚያመርተው የፕላፍኮ ትሬዲንግ ኃ.የተ.የግ.ማ. ተባባሪ መሥራችና ዋና ሥራ አስፈጻሚ ናት።'
 excerpt: 'ወደ ምግብ ዘርፍ የመጣችው ከምህንድስና እና ጀማሪ ድርጅቶችን ከመደገፍ ሥራ ነው። ከዚያም ከቡድኗ ጋር ለካፌ ቡና የሚሆን የአጃ ወተት ለመሥራት ተነሳች።'
-image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko-founder.jpg'
-portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko-founder.jpg'
+image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko.jpg'
+portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko.jpg'
 imageAlt: 'ሰላም ይሁን፣ የፕላፍኮ ትሬዲንግ ኃ.የተ.የግ.ማ. ተባባሪ መሥራችና ዋና ሥራ አስፈጻሚ'
 portraitAlt: 'ሰላም ይሁን፣ የፕላፍኮ ትሬዲንግ ኃ.የተ.የግ.ማ. ተባባሪ መሥራችና ዋና ሥራ አስፈጻሚ'
 desk: food
@@ -40,4 +40,4 @@ subcategory: Product brands
 
 ሰላም ለሌሎች መሥራቾች የምትሰጠው ምክር አጭር ነው፦ “በትንሹ ጀምሩ፣ ትልቅ አልሙ፣ በዓላማ ገንቡ።”
 
-ፎቶው በPlafko ታትሟል።
+ፎቶው በAGRA ታትሟል።

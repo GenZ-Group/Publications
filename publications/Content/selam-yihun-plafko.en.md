@@ -1,10 +1,10 @@
 ---
 publishDate: '2026-12-23'
-title: 'Oat milk is coming for Ethiopian coffee.'
+title: 'Selam Yihun is making oat milk for Ethiopian coffee'
 description: 'Selam Yihun Teffera is co-founder and CEO of Plafko Trading PLC, an Addis Ababa company making oat milk.'
 excerpt: 'She came to food from engineering and startup support. Then she and her team set out to make an oat milk that could work in a café cup.'
-image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko-founder.jpg'
-portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko-founder.jpg'
+image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko.jpg'
+portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/selam-yihun-plafko.jpg'
 imageAlt: 'Selam Yihun, co-founder and CEO of Plafko Trading PLC'
 portraitAlt: 'Selam Yihun, co-founder and CEO of Plafko Trading PLC'
 desk: food
@@ -40,4 +40,4 @@ Plafko is targeting cafés and retail. It had set out to raise daily production 
 
 Selam’s advice to other founders is short: “Start small, dream big, and build with purpose.”
 
-Photograph courtesy of Plafko.
+Photograph published by AGRA.

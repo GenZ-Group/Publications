@@ -3,8 +3,8 @@ publishDate: '2026-12-23'
 title: 'Sauti inaingia, lugha ya ishara inatoka. Elly Savatia anaunda mkalimani kwenye skrini'
 description: 'Elly Savatia anaongoza Signvrse, kampuni changa ya Kenya inayounda Terp 360, inayogeuza usemi na maandishi kuwa michoro ya lugha ya ishara inayosogea.'
 excerpt: 'Terp 360 hutafsiri Kiingereza na Kiswahili kwenda Lugha ya Ishara ya Kenya. Mwaka 2025 ilimpatia mwanzilishi wake tuzo kubwa zaidi barani Afrika ya ubunifu wa uhandisi.'
-image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse.jpg'
-portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse.jpg'
+image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse-team.jpg'
+portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse-team.jpg'
 imageAlt: 'Elly Savatia, mwanzilishi wa Signvrse'
 portraitAlt: 'Elly Savatia, mwanzilishi wa Signvrse'
 desk: startups
@@ -40,4 +40,4 @@ Mnamo Oktoba 2025, akiwa na umri wa miaka 24, Savatia alishinda Tuzo ya Afrika y
 
 Wakati wa kupokea tuzo, timu hiyo ilipanga kuipeleka bidhaa hiyo kwa mashirika na biashara, hasa katika elimu, maeneo ya kazi na huduma za afya. Haya ni maeneo ambako kueleweka kunaweza kuathiri kile mtu anachojifunza, namna anavyofanya kazi na huduma anayopata.
 
-Picha imechapishwa na NewsGhana.
+Picha kwa hisani ya Signvrse.

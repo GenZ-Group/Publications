@@ -3,8 +3,8 @@ publishDate: '2026-12-23'
 title: 'Speech goes in, sign language comes out. Elly Savatia is building the interpreter on screen'
 description: 'Elly Savatia leads Signvrse, the Kenyan startup behind Terp 360, which turns speech and text into animated sign language.'
 excerpt: 'Terp 360 translates English and Swahili into Kenyan Sign Language. In 2025 it won its founder Africa’s largest engineering innovation prize.'
-image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse.jpg'
-portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse.jpg'
+image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse-team.jpg'
+portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/elly-savatia-signvrse-team.jpg'
 imageAlt: 'Elly Savatia, founder of Signvrse'
 portraitAlt: 'Elly Savatia, founder of Signvrse'
 desk: startups
@@ -40,4 +40,4 @@ In October 2025, at 24, Savatia won the Royal Academy of Engineering’s Africa 
 
 At the time of the award, the team planned to take the product to businesses, with a focus on education, corporate workplaces and healthcare. These are places where being understood can shape what someone learns, how they work and the care they receive.
 
-Photograph published by NewsGhana.
+Photograph courtesy of Signvrse.
