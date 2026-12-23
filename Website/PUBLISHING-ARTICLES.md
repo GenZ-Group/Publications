@@ -15,7 +15,7 @@
 | **Homepage cover** | `GenZ-Coop/press/content/person-of-the-week.md` | One file. The `slug:` must match a story file. |
 | **"Also this week"** | `GenZ-Coop/press/content/also-this-week.md` | One file. Change only the `slug:` line. |
 | **Recommendations** | `GenZ-Coop/press/content/recommendations.md` | `lead`, `recommend`, `explore` lists + per-story lists. |
-| **Story images** | `Website/app/public/images/press/` on the **master** branch | The website serves the files; the story's frontmatter points at the path. |
+| **Story images** | CloudFront → S3 bucket `genz-posts-794038230436-eu-central-1-an` under `December2026/` (`https://deqt9oflnv9qw.cloudfront.net/December2026/...`) | The story's frontmatter points at the full URL. No image files are stored in the website repo. |
 | **Magazine issues** | `GenZ-Coop/press/content/magazines/<YYYY-MM>.md` + the cover image in the same folder | The press serves `/v1/magazines` and `/v1/magazines/<slug>/cover`. The homepage shelf fetches from the press; local covers are proxied through `/api/magazines/cover?slug=...`. |
 | **The press API** | `GenZ-Coop/press` (Rust) → `/v1/stories`, `/v1/week`, `/v1/curation`, `/v1/magazines` | The website fetches from here. There is no article code or database in the website. |
 | **Legal pages & cookie copy** | The press `legal_documents` table (edit via the GenZ admin) | Not files, after the first-boot import. |
@@ -33,8 +33,8 @@ publishDate: '2026-11-09'
 title: 'Blén built the label before she released the songs'
 description: 'Blén Mekonnen, 27, co-founded Bana Records in Addis Ababa and sings on @blenmusiq.'
 excerpt: 'She graduated in computer engineering in 2020 and spent the next years building Bana Records. The debut EP is Sèkèn. She posts as @blenmusiq.'
-image: '/images/people/blen.jpg'
-portrait: '/images/people/blen.jpg'
+image: 'https://deqt9oflnv9qw.cloudfront.net/December2026/blen-mekonnen.jpg'
+portrait: 'https://deqt9oflnv9qw.cloudfront.net/December2026/blen-mekonnen.jpg'
 imageAlt: 'Blén, photographed for her OkayAfrica profile'
 portraitAlt: 'Blén in a coin headpiece'
 desk: music            # food | fashion | music | startups | design | shops | services | culture
@@ -69,8 +69,10 @@ the press rejects anything else.
    (see the consent tracker in `GenZ-4-Real-Playbook.md` §2–3).
 2. Write `stories/<slug>.en.md` **and** `stories/<slug>.am.md` (a real
    translation, not a stub).
-3. Put the images in `Website/app/public/images/press/` on the **master**
-   branch and point the frontmatter at the paths. Write `imageAlt` for every
+3. Upload the images to S3 (`genz-posts-794038230436-eu-central-1-an`,
+   `December2026/`) and point `image` and `portrait` in the frontmatter at
+   their full `https://deqt9oflnv9qw.cloudfront.net/...` URLs. Do not add
+   image files to `Website/app/public/`. Write `imageAlt` for every
    image — never "photo of".
 4. Keep the writer profile in the frontmatter: `writer`, `writerRole`,
    `writerSocial`, and `writerBio`. The byline and writer card on the story
